@@ -2,10 +2,13 @@ import { useState } from "react";
 function App() {
   const [count, setCount] = useState(0);
   function handleIncreament() {
-    setCount(count + 1);
+    setCount((prevCount) => prevCount + 1);
   }
   function handleDecrement() {
-    setCount(count - 1);
+    setCount((prevCount) => prevCount - 1);
+  }
+  function handleReset() {
+    setCount(0);
   }
   return (
     <div>
@@ -13,6 +16,8 @@ function App() {
       <p>{count}</p>
       <button onClick={handleIncreament}>Increament</button>
       <button onClick={handleDecrement}>Decrement</button>
+      <button onClick={handleReset}>Reset</button>
     </div>
   );
 }
+export default App;
