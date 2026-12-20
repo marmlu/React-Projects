@@ -14,6 +14,9 @@ function App() {
     setTasks((prevTasks) => [...prevTasks, newTask]);
     setTaskTitle("");
   }
+  function deleteTask(taskId) {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  }
   return (
     <div>
       <h1>Task Manager</h1>
@@ -26,9 +29,14 @@ function App() {
       />
       <button onClick={addTask}>Add Task</button>
       <div>
-        {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
-        ))}
+        <ul>
+          {tasks.map((task) => (
+            <li key={task.id}>
+              {task.title},
+              {<button onClick={() => deleteTask(task.id)}>Delete</button>}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
