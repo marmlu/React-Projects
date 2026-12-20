@@ -5,6 +5,15 @@ function App() {
   function acceptTaskTitle(event) {
     setTaskTitle(event.target.value);
   }
+  function addTask() {
+    const newTask = {
+      id: Date.now(),
+      title: taskTitle,
+      completed: false,
+    };
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+    setTaskTitle("");
+  }
   return (
     <div>
       <h1>Task Manager</h1>
@@ -15,6 +24,12 @@ function App() {
         type="text"
         placeholder="Enter a task"
       />
+      <button onClick={addTask}>Add Task</button>
+      <div>
+        {tasks.map((task) => (
+          <li key={task.id}>{task.title}</li>
+        ))}
+      </div>
     </div>
   );
 }
