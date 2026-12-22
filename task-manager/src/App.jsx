@@ -23,20 +23,18 @@ function App() {
     setEditingTaskId(task.id);
     setEditingTitle(task.title);
   }
-   function saveTask() {
-  setTasks((prevTasks) =>
-    prevTasks.map((task) => {
-      if (editingTaskId === task.id) {
-        return {...task, title: editingTitle}
-      } else {
-        return task;
-      }
-    })
-  );
-  setEditingTaskId(null);
-}
-  
-}
+  function saveTask() {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) => {
+        if (editingTaskId === task.id) {
+          return { ...task, title: editingTitle };
+        } else {
+          return task;
+        }
+      }),
+    );
+    setEditingTaskId(null);
+  }
   return (
     <div>
       <h1>Task Manager</h1>
@@ -52,9 +50,24 @@ function App() {
         <ul>
           {tasks.map((task) => (
             <li key={task.id}>
-              {task.title},
-              {<button onClick={() => deleteTask(task.id)}>Delete</button>},
-              {<button onClick={() => startEditing(task)}>Edit</button>}
+              {editingTaskId === task.id ? (
+                <>
+                  {" "}
+                  <input
+                    value={editingTitle}
+                    onChange={(event) => setEditingTitle(event.target.value)}
+                    type="text"
+                    placeholder="Edit a task"
+                  />
+                  <button onClick={saveTask}>Save</button>
+                </>
+              ) : (
+                <>
+                  {task.title},
+                  {<button onClick={() => deleteTask(task.id)}>Delete</button>},
+                  {<button onClick={() => startEditing(task)}>Edit</button>}
+                </>
+              )}
             </li>
           ))}
         </ul>
