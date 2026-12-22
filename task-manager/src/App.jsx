@@ -2,6 +2,8 @@ import { useState } from "react";
 function App() {
   const [tasks, setTasks] = useState([]);
   const [taskTitle, setTaskTitle] = useState("");
+  const [editingTaskId, setEditingTaskId] = useState(null);
+  const [editingTitle, setEditingTitle] = useState("");
   function acceptTaskTitle(event) {
     setTaskTitle(event.target.value);
   }
@@ -17,6 +19,24 @@ function App() {
   function deleteTask(taskId) {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
   }
+  function startEditing(task) {
+    setEditingTaskId(task.id);
+    setEditingTitle(task.title);
+  }
+   function saveTask() {
+  setTasks((prevTasks) =>
+    prevTasks.map((task) => {
+      if (editingTaskId === task.id) {
+        return {...task, title: editingTitle}
+      } else {
+        return task;
+      }
+    })
+  );
+  setEditingTaskId(null);
+}
+  
+}
   return (
     <div>
       <h1>Task Manager</h1>
@@ -33,7 +53,8 @@ function App() {
           {tasks.map((task) => (
             <li key={task.id}>
               {task.title},
-              {<button onClick={() => deleteTask(task.id)}>Delete</button>}
+              {<button onClick={() => deleteTask(task.id)}>Delete</button>},
+              {<button onClick={() => startEditing(task)}>Edit</button>}
             </li>
           ))}
         </ul>
