@@ -34,6 +34,18 @@ function App() {
       }),
     );
     setEditingTaskId(null);
+    setEditingTitle("");
+  }
+  function toggleTaskCompletion(taskId) {
+    setTasks((previousTasks) =>
+      previousTasks.map((task) => {
+        if (task.id === taskId) {
+          return { ...task, completed: !task.completed };
+        } else {
+          return task;
+        }
+      }),
+    );
   }
   return (
     <div>
@@ -65,7 +77,12 @@ function App() {
                 <>
                   {task.title},
                   {<button onClick={() => deleteTask(task.id)}>Delete</button>},
-                  {<button onClick={() => startEditing(task)}>Edit</button>}
+                  {<button onClick={() => startEditing(task)}>Edit</button>},
+                  {
+                    <button onClick={() => toggleTaskCompletion(task.id)}>
+                      {task.completed ? "Undo" : "Complete"}
+                    </button>
+                  }
                 </>
               )}
             </li>
