@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 function App() {
   const [tasks, setTasks] = useState([]);
   const [taskTitle, setTaskTitle] = useState("");
@@ -10,11 +11,26 @@ function App() {
   function addTask() {
     const newTask = {
       id: Date.now(),
-      title: taskTitle,
+      title: taskTitle.trim(),
       completed: false,
     };
-    setTasks((prevTasks) => [...prevTasks, newTask]);
-    setTaskTitle("");
+    if (taskTitle.trim() === "") {
+      alert("Please enter a task!");
+      setTaskTitle("");
+      return;
+    } else if (
+      tasks.some(
+        (task) =>
+          task.title.trim().toLowerCase() === taskTitle.trim().toLowerCase(),
+      )
+    ) {
+      alert("This task already exists!");
+      setTaskTitle("");
+      return;
+    } else {
+      setTasks((prevTasks) => [...prevTasks, newTask]);
+      setTaskTitle("");
+    }
   }
   function deleteTask(taskId) {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
@@ -75,9 +91,9 @@ function App() {
                 </>
               ) : (
                 <>
-                  {task.title},
-                  {<button onClick={() => deleteTask(task.id)}>Delete</button>},
-                  {<button onClick={() => startEditing(task)}>Edit</button>},
+                  {task.title}
+                  {<button onClick={() => deleteTask(task.id)}>Delete</button>}
+                  {<button onClick={() => startEditing(task)}>Edit</button>}
                   {
                     <button onClick={() => toggleTaskCompletion(task.id)}>
                       {task.completed ? "Undo" : "Complete"}
