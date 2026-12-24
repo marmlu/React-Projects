@@ -40,10 +40,24 @@ function App() {
     setEditingTitle(task.title);
   }
   function saveTask() {
+    if (editingTitle.trim() === "") {
+      alert("Empty title can not be saved!");
+      return;
+    }
+    if (
+      tasks.some(
+        (task) =>
+          task.id !== editingTaskId &&
+          task.title.trim().toLowerCase() === editingTitle.trim().toLowerCase(),
+      )
+    ) {
+      alert("Duplicate title can not be saved!");
+      return;
+    }
     setTasks((prevTasks) =>
       prevTasks.map((task) => {
         if (editingTaskId === task.id) {
-          return { ...task, title: editingTitle };
+          return { ...task, title: editingTitle.trim() };
         } else {
           return task;
         }
